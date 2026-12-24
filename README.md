@@ -167,11 +167,17 @@ docker run -d --name neo-api -p 8000:8000 neo-api:v1
 
 ## API Reference
 
+### `GET /`
+Serves a built-in dark-mode interactive **NEO Hazardous Asteroid Predictor** web UI with links to `/docs`, `/health`, and `/model-info`.
+
 ### `GET /health`
 Returns `200 OK` when the versioned model bundle is loaded in memory (`503` otherwise).
 
+### `GET /model-info`
+Returns the serving model name, version, feature schema, dataset lineage hash, and evaluation metrics.
+
 ### `POST /predict`
-Validates all 6 input features with Pydantic (`422 Unprocessable Entity` on missing fields or negative physical quantities) and applies the saved `StandardScaler` before inference.
+Validates all 6 input features with Pydantic (`422 Unprocessable Entity` on missing fields or negative physical quantities), applies the saved `StandardScaler` before inference, and emits `drift_warnings` whenever any numeric input is more than `5` standard deviations from the training mean.
 
 **Request:**
 ```json
