@@ -199,11 +199,11 @@ Validates all 6 input features with Pydantic (`422 Unprocessable Entity` on miss
 
 ## Cloud Deployment & Cost Governance (Azure)
 
-Deployed via **Azure Container Registry (`mlmodelsreg2411`)** → **Azure Container Apps (`neo-prediction-app`)** in `centralindia` on port `8000` with external HTTPS ingress.
+Deployed via **Azure Container Registry (`mymlregistry2026`)** → **Azure Container Apps (`ml-prediction-app`)** in `centralindia` on port `8000` with external HTTPS ingress.
 
 - **CI/CD Trigger:** Push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml) using GitHub Secret `AZURE_CREDENTIALS`.
 - **Immutable Tagging:** Every image is tagged with `${{ github.sha }}` for auditability and instant rollback.
 - **Teardown (stop storage/registry charges):**
   ```bash
-  az group delete --name ml-deploy-rg --yes --no-wait
+  az group delete --name my-ml-rg --yes --no-wait
   ```

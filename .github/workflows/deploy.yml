@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
 
 env:
-  AZURE_RESOURCE_GROUP: ml-deploy-rg
-  AZURE_ACR_NAME: mlmodelsreg2411
-  AZURE_CONTAINER_APP: neo-prediction-app
+  AZURE_RESOURCE_GROUP: my-ml-rg
+  AZURE_ACR_NAME: mymlregistry2026
+  AZURE_CONTAINER_APP: ml-prediction-app
   IMAGE_NAME: neo-prediction-service
 
 jobs:
