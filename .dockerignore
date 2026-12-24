@@ -1,0 +1,15 @@
+.git/
+.gitignore
+.dvc/
+.dvcignore
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+mlflow.db
+mlruns/
+mlartifacts/
+neo.csv
+neo.csv.dvc
+tests/
+data/

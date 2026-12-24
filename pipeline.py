@@ -13,6 +13,9 @@ import logging
 import sys
 from pathlib import Path
 
+import mlflow
+import mlflow.sklearn
+
 from src.config import load_config
 from src.evaluation import (
     check_promotion_gates,
@@ -64,10 +67,43 @@ def run_training_pipeline(
     if save_splits:
         save_processed_splits(dataset, config.artifacts.processed_dir)
 
-    # 4. Baseline Training & Evaluation
+    # 4. Configure MLflow tracking (defaults to local `mlflow ui` server)
+    import os
+
+    tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://127.0.0.1:5000")
+    mlflow.set_tracking_uri(tracking_uri)
+    mlflow.set_experiment("astronaut")
+
+    # 5. Baseline Training & Evaluation (logged to MLflow)
     baseline_models, baseline_metrics = train_and_evaluate_baselines(
         dataset, config.training
     )
+    for model_name, metrics in baseline_metrics.items():
+        with mlflow.start_run(run_name=model_name):
+            mlflow.log_params(
+                {
+                    "model_name": model_name,
+                    "test_size": config.processing.test_size,
+                    "stratify": config.processing.stratify,
+                    "scale_features": config.processing.scale_features,
+                    "use_smote": config.processing.use_smote,
+                    "config_hash": config.config_hash(),
+                }
+            )
+            mlflow.set_tag("dataset_sha256", str(ingestion_meta.get("sha256", "")))
+            mlflow.log_metrics(
+                {
+                    "accuracy": metrics["accuracy"],
+                    "precision": metrics["precision"],
+                    "recall": metrics["recall"],
+                    "f1": metrics["f1"],
+                }
+            )
+            mlflow.sklearn.log_model(
+                baseline_models[model_name],
+                name="model",
+                skops_trusted_types=["sklearn.tree._tree.Tree"],
+            )
 
     # Select best baseline by recall as fallback / comparison anchor
     best_model_name = max(
