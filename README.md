@@ -10,6 +10,8 @@
 
 Production-ready MLOps system that predicts whether a Near-Earth Object (asteroid) is **potentially hazardous** using NASA NEO tabular telemetry (`90,836` rows, `~9.73%` positive class). Built from a monolithic notebook into a modular, reproducible, tested, containerized, and cloud-deployed inference service.
 
+> See **[ARCHITECTURE.md](ARCHITECTURE.md)** for full system diagrams, request sequence flows, data leakage controls, security hardening, and Azure infrastructure details.
+
 ---
 
 ## System Architecture
