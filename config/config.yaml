@@ -1,0 +1,69 @@
+data:
+  raw_path: neo.csv
+  target_column: hazardous
+  drop_columns:
+    - hazardous
+    - name
+    - id
+    - orbiting_body
+  required_columns:
+    - id
+    - name
+    - est_diameter_min
+    - est_diameter_max
+    - relative_velocity
+    - miss_distance
+    - orbiting_body
+    - sentry_object
+    - absolute_magnitude
+    - hazardous
+
+processing:
+  test_size: 0.3
+  random_state: 101
+  stratify: true
+  scale_features: true
+  use_smote: true
+  smote_random_state: 42
+
+training:
+  models:
+    logistic_regression:
+      class: LogisticRegression
+      params:
+        random_state: 42
+        max_iter: 1000
+    random_forest:
+      class: RandomForestClassifier
+      params:
+        random_state: 42
+    decision_tree:
+      class: DecisionTreeClassifier
+      params:
+        random_state: 42
+  tuning:
+    enabled: true
+    scoring: recall
+    cv: 3
+    n_jobs: -1
+    param_grid:
+      n_estimators: [100, 200, 300]
+      max_features: [sqrt, log2]
+      max_depth: [10, 20, 30, null]
+      min_samples_split: [2, 5, 10]
+      min_samples_leaf: [1, 2, 4]
+
+evaluation:
+  promotion_gates:
+    recall:
+      op: min
+      threshold: 0.60
+    f1:
+      op: min
+      threshold: 0.45
+
+artifacts:
+  output_dir: artifacts
+  bundle_filename: model_bundle.joblib
+  metrics_filename: metrics.json
+  processed_dir: data/processed
