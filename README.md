@@ -136,6 +136,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### Data Setup (`neo.csv`)
+Raw data (`neo.csv`, 90,836 rows) is tracked with DVC (`neo.csv.dvc`). Pull it from your configured remote or download the NASA Near-Earth Object dataset and place it in the project root:
+
+```bash
+dvc pull
+```
 ### 2. Run the Training Pipeline & MLflow UI
 ```bash
 # Fast baseline training (skips GridSearchCV)
